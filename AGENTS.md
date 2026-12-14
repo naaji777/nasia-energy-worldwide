@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep shared language state, navigation, and footer in `src/components/site.tsx`, mounted by the root layout, so every page stays consistently translated.
+- Keep finite corporate copy in `src/lib/translations.ts`; all visitor-facing content uses the selected language, while official identifiers remain unchanged.
+- Use dedicated file routes for corporate sections and reusable presentation sections for the homepage, so each section has its own SEO metadata.
+- Fuel inquiries are validated by `inquiry-schema.ts` and stored server-side in `fuel_inquiries`; no public read policies, so private contact details never become public.
+- Notify the project owner only after successful inquiry storage; notification failure must not erase or misreport a saved inquiry.
+- Use uploaded immutable asset pointers for brand media and an actual padded logo image for the favicon; supplied station art is illustrative, not evidence of a specific site.
