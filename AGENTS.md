@@ -35,4 +35,4 @@ use the editor.
 - Use dedicated file routes for corporate sections and reusable presentation sections for the homepage, so each section has its own SEO metadata.
 - Fuel inquiries are validated by `inquiry-schema.ts` and stored server-side in `fuel_inquiries`; no public read policies, so private contact details never become public.
 - Notify the project owner only after successful inquiry storage; notification failure must not erase or misreport a saved inquiry.
-- Use uploaded immutable asset pointers for brand media and an actual padded logo image for the favicon; supplied station art is illustrative, not evidence of a specific site.
+- Serve the original brand photographs as JPEG files from `public/images` through `/images/...` paths so static Cloudflare deployments need no external asset service; use an actual padded logo image for the favicon. Supplied station art is illustrative, not evidence of a specific site.
