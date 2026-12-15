@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers deploy config. Build first with `npm run build`,
+  // then `npx wrangler deploy` serves the Worker plus every file in public/ (images, logo, favicon).
+  "name": "nasia-energy",
+  "compatibility_date": "2025-09-01",
+  "main": "dist/server/index.mjs",
+  "no_bundle": true,
+  "rules": [{ "type": "ESModule", "globs": ["**/*.mjs", "**/*.js"] }],
+  "assets": { "binding": "ASSETS", "directory": "dist/client" }
+}
